@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>श्रीबालाजी कम्युनिकेशन | Scan, Pay & Print</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--navy:#123b68;--blue:#1762a8;--green:#137447;--ink:#172033;--muted:#687386;--line:#e3e9f1}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#eaf1f9 0%,#f7f9fc 48%,#edf3f8 100%);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+.wrap{width:min(100% - 28px,560px);margin:34px auto;padding:0 0 28px}
+.card{background:#fff;border:1px solid #e7edf4;border-radius:24px;padding:26px;box-shadow:0 18px 55px rgba(25,55,90,.12);overflow:hidden}
+.brand{text-align:center;padding:5px 8px 20px;border-bottom:1px solid var(--line);position:relative}
+.brand:before{content:"";display:block;width:54px;height:4px;border-radius:9px;background:linear-gradient(90deg,#1762a8,#27a477);margin:0 auto 15px}
+.brand h1{font-size:25px;line-height:1.4;margin:0 0 5px;color:var(--navy);font-weight:800}
+.brand p{margin:5px 0;color:var(--muted);font-size:14px}
+.brand p:last-child{font-weight:700;color:#41536a;letter-spacing:.2px}
+h2{font-size:21px;margin:22px 0 17px;color:#1a2c42}
+label{display:block;font-weight:700;margin:17px 0 8px;color:#24364b;font-size:15px}
+input[type=file],select{width:100%;padding:13px;background:#fbfcfe;border:1px solid #cfd9e5;border-radius:12px;font-size:15px;color:#24364b;transition:border .2s,box-shadow .2s}
+input[type=file]:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,98,168,.12)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{display:flex;align-items:center;gap:8px;min-height:54px;border:1px solid #d9e2ec;padding:12px;border-radius:13px;margin:0;background:#fbfcfe;font-size:14px;cursor:pointer}
+.choice label:has(input:checked){border-color:#4384c2;background:#eff6ff;box-shadow:inset 0 0 0 1px #4384c2}
+.choice input{width:17px;height:17px;margin:0;accent-color:var(--blue);flex:0 0 auto}
+.note{font-size:13px;color:var(--muted);line-height:1.65;margin:13px 0}
+.price{margin-top:18px;padding:16px;border-radius:15px;background:linear-gradient(135deg,#effaf4,#f5fbf7);border:1px solid #cce9d8;color:var(--green);font-size:20px;line-height:1.5;font-weight:800}
+.price small{display:block;font-size:12px;font-weight:600;color:#527763;margin-bottom:3px}
+button{width:100%;padding:15px 18px;margin-top:17px;border:0;border-radius:13px;background:linear-gradient(110deg,#174b87,#2175bd);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px rgba(23,75,135,.2);transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.status{margin-top:16px;padding:14px 15px;border-radius:13px;background:#edf5ff;border:1px solid #d3e5fb;color:#234d78;display:none;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.footer-note{margin:15px 2px 0}
+@media(max-width:480px){.wrap{width:min(100% - 18px,560px);margin:14px auto}.card{padding:20px 17px;border-radius:19px}.brand h1{font-size:22px}.choice{gap:8px}.choice label{padding:10px 8px;font-size:13px}h2{font-size:19px}}
+</style></head>
+<body><div class="wrap"><div class="card">
+<div class="brand"><h1>श्रीबालाजी कम्युनिकेशन</h1><p>कदवाया रोड, ईसागढ़</p><p>Scan, Pay & Print · 7089748108</p></div>
+<h2>अपना डॉक्यूमेंट प्रिंट करें</h2>
+<form id="form">
+<label>डॉक्यूमेंट चुनें (PDF / JPG / PNG)</label><input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+<label>प्रिंट का प्रकार</label>
+<div class="choice">
+<label><input type="radio" name="print_type" value="bw" checked> Black & White (₹10/पेज)</label>
+<label><input type="radio" name="print_type" value="color"> Color (₹20/पेज)</label>
+</div>
+<label>कितनी कॉपी चाहिए?</label><select name="copies"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+<p class="note">PDF में पेज अपने आप गिने जाएँगे। फोटो को 1 पेज माना जाएगा। PDF की अधिकतम सीमा 100 पेज और फाइल साइज 15 MB है।</p>
+<div class="price" id="price"><small>प्रिंट दर</small>फाइल चुनने के बाद राशि यहाँ दिखेगी</div>
+<button type="submit" id="pay">आगे बढ़ें और भुगतान करें</button>
+</form><div class="status" id="status"></div>
+<p class="note footer-note">🔒 भुगतान Razorpay द्वारा सत्यापित होने के बाद ही आपका डॉक्यूमेंट प्रिंट कतार में जाएगा। कृपया भुगतान पूरा होने तक यह पेज बंद न करें।</p>
+</div></div>
+<script>
+const API_BASE='https://shri-balaji-scanprint.helpdesk-shribalaji.workers.dev';
+const form=document.getElementById('form'),btn=document.getElementById('pay'),box=document.getElementById('status'),price=document.getElementById('price');
+const fileInput=form.elements.document;
+function estimate(){const f=fileInput.files[0];const mode=form.elements.print_type.value;const copies=Number(form.elements.copies.value);if(!f){price.innerHTML='<small>प्रिंट दर</small>फाइल चुनने के बाद राशि यहाँ दिखेगी';return;}price.innerHTML='<small>अनुमानित प्रिंट दर</small>'+(mode==='bw'?'₹10':'₹20')+' प्रति पेज × '+copies+' कॉपी<br><span style="font-size:13px;font-weight:600;color:#527763">PDF के पेज सर्वर पर गिने जाने के बाद कुल राशि पक्की होगी।</span>';}
+form.addEventListener('change',estimate);
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!fileInput.files.length)return;
+ btn.disabled=true;btn.textContent='ऑर्डर बनाया जा रहा है...';box.style.display='block';box.textContent='कृपया प्रतीक्षा करें...';
+ try{
+  const fd=new FormData(form);
+  const r=await fetch(API_BASE+'/api/create-order',{method:'POST',body:fd});
+  const d=await r.json();if(!r.ok)throw new Error(d.message||'ऑर्डर नहीं बन पाया');
+  const rupees=(d.amount/100).toFixed(2);
+  box.innerHTML='कुल पेज: <b>'+d.pages+'</b> × कॉपी: <b>'+d.copies+'</b><br><span style="display:block;margin-top:7px;color:#137447;font-size:24px;font-weight:800">कुल भुगतान राशि: ₹'+rupees+'</span>अब Razorpay से भुगतान करें।';
+  const options={key:d.key_id,amount:d.amount,currency:d.currency,name:'श्रीबालाजी कम्युनिकेशन',description:'Document Printing',order_id:d.order_id,
+   handler:function(response){
+    // Razorpay calls this only after Checkout reports a successful payment.
+    box.style.display='block';
+    box.textContent='भुगतान प्राप्त हुआ। सर्वर से सुरक्षित पुष्टि की जा रही है...';
+    btn.disabled=true;
+    (async function verifyAndTrack(){
+     try{
+      if(!response || !response.razorpay_payment_id || !response.razorpay_order_id || !response.razorpay_signature){
+       throw new Error('Razorpay से भुगतान की पूरी जानकारी नहीं मिली। भुगतान दोबारा न करें; दुकान से संपर्क करें।');
+      }
+      const vr=await fetch(API_BASE+'/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({job_id:d.job_id,razorpay_payment_id:response.razorpay_payment_id,razorpay_order_id:response.razorpay_order_id,razorpay_signature:response.razorpay_signature})});
+      const vd=await vr.json().catch(()=>({message:'सर्वर से सही जवाब नहीं मिला।'}));
+      if(!vr.ok || !vd.ok) throw new Error(vd.message||'भुगतान सत्यापित नहीं हुआ। कृपया दुकान से संपर्क करें।');
+      box.textContent='भुगतान सफल और सत्यापित। रिक्वेस्ट नंबर '+d.job_id+'। प्रिंट कतार में भेज दिया गया है।';
+      async function poll(){
+       try{
+        const sr=await fetch(API_BASE+'/api/status/'+encodeURIComponent(d.job_id));
+        const sd=await sr.json();
+        if(!sr.ok || !sd.ok) throw new Error(sd.message||'प्रिंट स्थिति नहीं मिल सकी।');
+        box.textContent='भुगतान सफल — रिक्वेस्ट '+d.job_id+' — प्रिंट स्थिति: '+sd.status+(sd.error?' ('+sd.error+')':'');
+        if(['Queued','Printing'].includes(sd.status)) setTimeout(poll,2000);
+        else if(sd.status==='Sent to printer') box.textContent='भुगतान सफल। प्रिंट कमांड प्रिंटर को भेज दी गई है। रिक्वेस्ट नंबर: '+d.job_id;
+        else if(sd.status==='Print error') box.textContent='भुगतान सफल, लेकिन प्रिंट में समस्या: '+(sd.error||'दुकान से संपर्क करें।');
+       }catch(err){box.textContent='भुगतान सत्यापित है। प्रिंट की स्थिति जाँचने में समस्या: '+err.message;}
+      }
+      setTimeout(poll,1500);
+      form.reset();estimate();
+     }catch(err){
+      box.textContent='भुगतान हो चुका हो सकता है, लेकिन सत्यापन/प्रिंट शुरू नहीं हुआ: '+err.message+' कृपया दोबारा भुगतान न करें और दुकान से संपर्क करें।';
+     }finally{btn.disabled=false;btn.textContent='आगे बढ़ें और भुगतान करें';}
+    })();
+   },
+   modal:{ondismiss:function(){box.textContent='भुगतान पूरा नहीं हुआ। कोई प्रिंट नहीं भेजा गया।';}},
+   theme:{color:'#174b87'}
+  };
+  const checkout=new Razorpay(options);checkout.on('payment.failed',function(resp){const msg=resp&&resp.error&&resp.error.description?resp.error.description:'कृपया Razorpay में स्थिति जाँचें।';box.style.display='block';box.textContent='भुगतान विफल/अधूरा: '+msg;});checkout.open();
+ }catch(err){box.textContent=err.message;}
+ finally{btn.disabled=false;btn.textContent='आगे बढ़ें और भुगतान करें';}
+});
+</script></body></html>
